@@ -47,7 +47,20 @@ Sobre o MITRE ATT&CK, ele foi honesto: não há técnica diretamente adequada a 
 
 ### Comparação com um chat genérico
 
-Num chat genérico, a tendência é receber a lista de falhas e o código pronto, sem perguntar onde o sistema roda. Com a skill, o contexto muda a avaliação: a mesma falha teve severidade baixa por ser laboratório isolado.
+Fiz o mesmo pedido (analisar o `app_vulneravel.py`, explicar a exploração, citar o MITRE e ajudar a corrigir) num chat genérico, sem skill, e sem dar nenhum contexto.
+
+O chat genérico foi **tecnicamente bom**: achou a SQL Injection, deu um exemplo de entrada maliciosa, ressalvou que a T1190 só se aplica se a aplicação estiver exposta, e apontou por conta própria a senha em texto puro e o `DELETE FROM users` a cada execução.
+
+As diferenças estão no processo:
+
+| | Chat genérico | GuardAI |
+|---|---|---|
+| Perguntou o contexto antes de analisar | Não | Sim |
+| Severidade avaliada | Não, só o impacto em texto corrido | Sim, impacto, probabilidade e severidade separados |
+| Correção | Entregou o código pronto | Explicou o conceito e pediu para eu reescrever |
+| Formato da resposta | Texto livre | Campos fixos, iguais em toda análise |
+
+**Conclusão:** a skill não deixou o agente mais "inteligente". Ela mudou o comportamento: o contexto passou a definir a severidade e a correção virou um exercício em vez de uma resposta pronta, que é o objetivo do DIO Agent. Já o chat genérico foi mais completo ao listar problemas extras sem eu pedir, um ponto a melhorar na skill (por exemplo, pedir ao agente que liste também as falhas secundárias).
 
 ## A melhoria que escolhi
 
